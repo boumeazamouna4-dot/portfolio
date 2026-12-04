@@ -13,10 +13,11 @@ Modifiez les informations professionnelles dans `src/portfolioData.ts` :
 - URL du CV (`cvUrl`) ;
 - point d’envoi du formulaire (`formEndpoint`).
 
-Placez votre CV PDF dans `public/cv.pdf` puis renseignez `cvUrl: '/cv.pdf'`.
+Placez votre CV PDF dans `public/` puis renseignez son nom dans `cvUrl`, sans barre oblique
+initiale (par exemple `cv.pdf`). Le lien ajoute automatiquement le chemin de base Vite.
 Pour activer le formulaire, renseignez une URL compatible avec une requête `POST` ou utilisez
-un service de formulaires externe. Sans URL, le formulaire explique clairement qu’aucun envoi
-n’est configuré.
+un service de formulaires externe. Sans URL, le formulaire propose un lien `mailto:` prérempli ;
+la personne doit envoyer le message depuis son application de messagerie.
 
 ## Développement
 
@@ -38,11 +39,9 @@ npm run preview
 Déployez le dossier `dist` sur une plateforme statique telle que Netlify, Vercel, GitHub Pages
 ou Cloudflare Pages. Configurez auparavant les informations personnelles et les liens réels.
 
-Pour un domaine personnalisé ou une URL à la racine, conservez `VITE_BASE_PATH=/`.
+Pour un domaine personnalisé ou une URL à la racine, définissez `VITE_BASE_PATH=/`.
 Pour un déploiement GitHub Pages dans un sous-chemin, définissez par exemple
-`VITE_BASE_PATH=/nom-du-depot/` avant la compilation. Sans cette variable, Vite utilise `/`,
-ce qui convient à un domaine personnalisé mais pas automatiquement à un sous-chemin GitHub Pages.
-
-Pour ce dépôt, `VITE_BASE_PATH` utilise par défaut `/portfolio/`. Le workflow
+`VITE_BASE_PATH=/nom-du-depot/` avant la compilation. Pour ce dépôt, la configuration par défaut
+est `/portfolio/`. Le workflow
 `.github/workflows/deploy.yml` construit et publie automatiquement `dist` sur GitHub Pages
 après un push sur la branche `main`.

@@ -1,4 +1,4 @@
-export type ProjectStatus = 'Terminé' | 'En cours' | 'Prototype'
+export type ProjectStatus = 'Concept' | 'Prototype' | 'En cours' | 'Terminé'
 
 export interface Project {
   id: string

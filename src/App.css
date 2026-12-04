@@ -251,25 +251,12 @@
   border-bottom: 1px solid var(--line);
   position: relative;
   overflow: hidden;
-  background: #dbcac4;
-  color: #3f3237;
+  background: var(--rose-pale);
+  color: var(--wine);
 }
-.project-visual::before {
-  content: "";
-  position: absolute;
-  width: 62%;
-  height: 66%;
-  left: 19%;
-  top: 17%;
-  border: 12px solid rgba(255,255,255,.72);
-  border-radius: 10px;
-  background: repeating-linear-gradient(90deg, rgba(125,63,80,.12) 0 1px, transparent 1px 35px);
-  box-shadow: 0 18px 40px rgba(77,55,62,.14);
-  transform: rotate(-3deg);
-}
-.project-visual-one { background: #d8c9ba; }
+.project-visual-one { background: var(--beige); }
 .project-status { position: absolute; z-index: 2; right: 16px; top: 16px; background: var(--surface); border-radius: 999px; padding: 8px 11px; font-size: 11px; }
-.project-index { position: absolute; left: 18px; bottom: 14px; z-index: 2; font-family: Georgia, serif; font-size: 42px; opacity: .25; }
+.project-placeholder { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; color: var(--muted); font-size: 13px; }
 .project-card-body { padding: 24px; }
 .project-category { color: var(--wine); font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 1.5px; }
 .project-card h3 { font-family: Georgia, serif; font-size: 28px; font-weight: 500; }
@@ -281,6 +268,7 @@
 
 .timeline { max-width: 850px; margin-left: 20px; border-left: 1px solid var(--line); }
 .timeline-item { position: relative; display: grid; grid-template-columns: 24px 1fr; gap: 22px; padding: 0 0 44px 22px; }
+.timeline-item > div:last-child { grid-column: 2; min-width: 0; }
 .timeline-mark { position: absolute; width: 11px; height: 11px; border-radius: 50%; background: var(--wine); left: -6px; top: 5px; box-shadow: 0 0 0 5px var(--surface-soft); }
 .timeline-period { color: var(--wine); font-size: 12px; font-weight: 800; margin: 0 0 8px; }
 .timeline-item h3 { font-family: Georgia, serif; font-size: 28px; font-weight: 500; }
@@ -317,6 +305,7 @@
 .contact-form .button { justify-self: start; }
 .form-status { color: var(--bg); font-size: 13px; line-height: 1.5; }
 .form-privacy { color: var(--muted); font-size: 12px; line-height: 1.5; }
+.form-mailto-link { color: var(--rose); font-size: 13px; font-weight: 700; text-underline-offset: 3px; }
 
 .footer { background: var(--text); color: var(--bg); border-top: 1px solid rgba(255,255,255,.12); }
 .footer-inner { width: min(1180px, calc(100% - 48px)); min-height: 120px; margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 20px; }

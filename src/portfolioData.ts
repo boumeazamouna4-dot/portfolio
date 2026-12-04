@@ -9,11 +9,11 @@ export const profile = {
   introduction:
     'Étudiante en troisième année de Génie Informatique à l’École des Hautes Études d’Ingénierie et Management (EHEIM), je m’intéresse particulièrement au développement informatique et aux nouvelles technologies.',
   email: 'Boumeazamouna4@gmail.com',
-  location: 'École des Hautes Études d’Ingénierie et Management (EHEIM)',
+  location: '',
   availability: '3ème année - Génie Informatique',
-  cvUrl: '',
+  cvUrl: 'cv_mouna_boumeaza.pdf',
   social: {
-    github: '',
+    github: 'https://github.com/boumeazamouna4-dot',
     linkedin: '',
   },
   about:
@@ -61,7 +61,7 @@ export const projects: Project[] = [
     id: 'mise-en-relation-stages',
     title: 'Application de mise en relation entre candidats et offres de stage',
     category: 'Projet académique',
-    status: 'Prototype',
+    status: 'Concept',
     summary:
       'Réflexion académique sur une application rapprochant les candidats des offres de stage selon leurs compétences.',
     description:

@@ -59,6 +59,7 @@ function App() {
   const [technology, setTechnology] = useState('Toutes')
   const [selectedProject, setSelectedProject] = useState<Project | null>(null)
   const [formStatus, setFormStatus] = useState('')
+  const [fallbackMailto, setFallbackMailto] = useState('')
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [photoFailed, setPhotoFailed] = useState(false)
   const modalRef = useRef<HTMLDivElement>(null)
@@ -186,7 +187,7 @@ function App() {
       ['Toutes', ...Array.from(new Set(projects.flatMap((project) => project.technologies)))],
     [],
   )
-  const statuses = ['Tous', 'Terminé', 'En cours', 'Prototype']
+  const statuses = ['Tous', 'Concept', 'Prototype', 'En cours', 'Terminé']
   const filteredProjects = useMemo(
     () =>
       projects.filter((project) => {
@@ -209,16 +210,28 @@ function App() {
     event.preventDefault()
     const form = event.currentTarget
     if (!form.checkValidity()) {
+      setFallbackMailto('')
       setFormStatus('Veuillez compléter tous les champs correctement.')
       form.reportValidity()
       return
     }
     if (!profile.formEndpoint) {
+      const data = new FormData(form)
+      const subject = String(data.get('subject') ?? '')
+      const body = [
+        `Nom : ${String(data.get('name') ?? '')}`,
+        `Adresse e-mail : ${String(data.get('email') ?? '')}`,
+        '',
+        String(data.get('message') ?? ''),
+      ].join('\n')
+      const mailtoUrl = `mailto:${profile.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+      setFallbackMailto(mailtoUrl)
       setFormStatus(
-        'Le formulaire est prêt, mais aucun service d’envoi n’est encore configuré. Contactez-moi directement par e-mail.',
+        'Aucun service d’envoi n’est configuré. Le message ne sera pas envoyé automatiquement.',
       )
       return
     }
+    setFallbackMailto('')
     const data = new FormData(form)
     setIsSubmitting(true)
     try {
@@ -236,6 +249,11 @@ function App() {
     } finally {
       setIsSubmitting(false)
     }
+  }
+
+  const handleContactChange = () => {
+    setFallbackMailto('')
+    setFormStatus('')
   }
 
   return (
@@ -296,7 +314,7 @@ function App() {
                 Découvrir mes projets <ArrowRight size={17} />
               </button>
               {profile.cvUrl ? (
-                <a className="button button-secondary" href={profile.cvUrl} download>
+                <a className="button button-secondary" href={`${import.meta.env.BASE_URL}${profile.cvUrl}`} download>
                   Télécharger mon CV <Download size={17} />
                 </a>
               ) : (
@@ -346,7 +364,7 @@ function App() {
             <article className="about-copy reveal">
               <p>{profile.about}</p>
               <div className="profile-facts">
-                <span><MapPin size={17} /> {profile.location}</span>
+                {profile.location && <span><MapPin size={17} /> {profile.location}</span>}
                 <span><BriefcaseBusiness size={17} /> {profile.availability}</span>
               </div>
             </article>
@@ -415,7 +433,7 @@ function App() {
                 <article className="project-card reveal" key={project.id}>
                   <button type="button" className={`project-visual ${project.imageClass}`} onClick={() => openProject(project)} aria-label={`Voir les détails de ${project.title}`}>
                     <span className="project-status">{project.status}</span>
-                    <span className="project-index">Projet</span>
+                    <span className="project-placeholder">Aucune capture d’écran fournie</span>
                   </button>
                   <div className="project-card-body">
                     <p className="project-category">{project.category}</p>
@@ -488,16 +506,21 @@ function App() {
             </div>
             <form className="contact-form reveal" onSubmit={handleSubmit} noValidate={false}>
               <div className="form-row">
-                <label>Nom<input name="name" type="text" required minLength={2} autoComplete="name" /></label>
-                <label>Adresse e-mail<input name="email" type="email" required autoComplete="email" /></label>
+                <label>Nom<input name="name" type="text" required minLength={2} autoComplete="name" onChange={handleContactChange} /></label>
+                <label>Adresse e-mail<input name="email" type="email" required autoComplete="email" onChange={handleContactChange} /></label>
               </div>
-              <label>Objet<input name="subject" type="text" required minLength={3} /></label>
-              <label>Message<textarea name="message" required minLength={10} rows={6} /></label>
+              <label>Objet<input name="subject" type="text" required minLength={3} onChange={handleContactChange} /></label>
+              <label>Message<textarea name="message" required minLength={10} rows={6} onChange={handleContactChange} /></label>
               <button type="submit" className="button button-primary" disabled={isSubmitting}>
                 {isSubmitting ? 'Envoi en cours…' : 'Envoyer'} <ArrowRight size={17} />
               </button>
               <p className="form-privacy">Les informations saisies ne sont utilisées que pour répondre à votre demande.</p>
               {formStatus && <p className="form-status" role="status" aria-live="polite">{formStatus}</p>}
+              {fallbackMailto && (
+                <a className="form-mailto-link" href={fallbackMailto}>
+                  Préparer le courriel dans mon application de messagerie
+                </a>
+              )}
             </form>
           </div>
         </section>
