@@ -1,0 +1,66 @@
+:root {
+  font-family: Inter, "Segoe UI", sans-serif;
+  color: #241e22;
+  background: #fdfbf8;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  --bg: #fdfbf8;
+  --surface: #fff;
+  --surface-soft: #f7f1ed;
+  --text: #241e22;
+  --muted: #71676d;
+  --line: #e8ddd7;
+  --rose: #c8a7a0;
+  --rose-pale: #eee2de;
+  --wine: #7d3f50;
+  --beige: #eee7dc;
+  --shadow: 0 20px 60px rgba(72, 52, 58, 0.09);
+}
+
+:root[data-theme="dark"] {
+  --bg: #191718;
+  --surface: #211d1f;
+  --surface-soft: #272225;
+  --text: #f6f1ed;
+  --muted: #c1b7ba;
+  --line: #40383b;
+  --rose: #d3aea6;
+  --rose-pale: #3b3032;
+  --wine: #dfa4b2;
+  --beige: #302a27;
+  --shadow: 0 20px 60px rgba(0, 0, 0, 0.22);
+  color: var(--text);
+  background: var(--bg);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 86px; }
+body { margin: 0; min-width: 320px; min-height: 100vh; background: var(--bg); color: var(--text); }
+button, input, textarea, select { font: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+button { cursor: pointer; }
+a { color: inherit; }
+img { max-width: 100%; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.skip-link {
+  position: fixed;
+  z-index: 200;
+  top: 12px;
+  left: 12px;
+  transform: translateY(-150%);
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--wine);
+  border-radius: 8px;
+  padding: 10px 14px;
+  text-decoration: none;
+  font-weight: 700;
+  transition: transform .2s ease;
+}
+.skip-link:focus { transform: translateY(0); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
