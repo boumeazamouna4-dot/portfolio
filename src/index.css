@@ -1,35 +1,41 @@
 :root {
   font-family: Inter, "Segoe UI", sans-serif;
-  color: #241e22;
-  background: #fdfbf8;
+  color: var(--text);
+  background: var(--bg);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
-  --bg: #fdfbf8;
-  --surface: #fff;
-  --surface-soft: #f7f1ed;
-  --text: #241e22;
-  --muted: #71676d;
-  --line: #e8ddd7;
-  --rose: #c8a7a0;
-  --rose-pale: #eee2de;
-  --wine: #7d3f50;
-  --beige: #eee7dc;
-  --shadow: 0 20px 60px rgba(72, 52, 58, 0.09);
+  --bg: #0c1726;
+  --surface: #142239;
+  --surface-soft: #101d30;
+  --text: #f2e9d8;
+  --muted: #c2b9a8;
+  --line: #34445a;
+  --rose: #e7d7b5;
+  --rose-pale: #22354a;
+  --wine: #d9c49c;
+  --beige: #d9c49c;
+  --button-bg: #d9c49c;
+  --button-text: #122239;
+  --shadow: 0 24px 70px rgba(0, 0, 0, 0.34);
+  --accent-shadow: 0 12px 32px rgba(217, 196, 156, 0.16);
 }
 
-:root[data-theme="dark"] {
-  --bg: #191718;
-  --surface: #211d1f;
-  --surface-soft: #272225;
-  --text: #f6f1ed;
-  --muted: #c1b7ba;
-  --line: #40383b;
-  --rose: #d3aea6;
-  --rose-pale: #3b3032;
-  --wine: #dfa4b2;
-  --beige: #302a27;
-  --shadow: 0 20px 60px rgba(0, 0, 0, 0.22);
+:root[data-theme="light"] {
+  --bg: #f1e9d9;
+  --surface: #faf7ef;
+  --surface-soft: #e8decc;
+  --text: #132640;
+  --muted: #586679;
+  --line: #d4c7af;
+  --rose: #435d7a;
+  --rose-pale: #e7dece;
+  --wine: #213b59;
+  --beige: #d9c49c;
+  --button-bg: #172d48;
+  --button-text: #f5ebdd;
+  --shadow: 0 20px 60px rgba(19, 38, 64, 0.1);
+  --accent-shadow: 0 12px 30px rgba(19, 38, 64, 0.17);
   color: var(--text);
   background: var(--bg);
 }
@@ -42,6 +48,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 button { cursor: pointer; }
 a { color: inherit; }
 img { max-width: 100%; }
+:focus-visible { outline: 3px solid var(--rose); outline-offset: 3px; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 .skip-link {
   position: fixed;

@@ -42,13 +42,7 @@ const currentYear = new Date().getFullYear()
 function App() {
   const [theme, setTheme] = useState<'light' | 'dark'>(() => {
     const saved = localStorage.getItem('portfolio-theme')
-    return saved === 'dark'
-      ? 'dark'
-      : saved === 'light'
-        ? 'light'
-        : window.matchMedia('(prefers-color-scheme: dark)').matches
-          ? 'dark'
-          : 'light'
+    return saved === 'light' ? 'light' : 'dark'
   })
   const [menuOpen, setMenuOpen] = useState(false)
   const [activeSection, setActiveSection] = useState('accueil')
@@ -77,6 +71,8 @@ function App() {
   useEffect(() => {
     document.documentElement.dataset.theme = theme
     localStorage.setItem('portfolio-theme', theme)
+    const themeColor = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')
+    if (themeColor) themeColor.content = theme === 'dark' ? '#0c1726' : '#f1e9d9'
   }, [theme])
 
   useEffect(() => {
@@ -262,7 +258,8 @@ function App() {
       <header className="header">
         <div className="header-inner">
           <button className="brand" type="button" onClick={() => scrollTo('accueil')} aria-label="Retour à l’accueil">
-            <span>{profile.monogram}</span>
+            <span className="brand-mark">{profile.monogram}</span>
+            <span className="brand-name">{profile.firstName} {profile.lastName}</span>
           </button>
           <nav id="navigation-principale" className={menuOpen ? 'nav nav-open' : 'nav'} aria-label="Navigation principale">
             {navItems.map(([id, label]) => (
@@ -325,12 +322,17 @@ function App() {
             </div>
             <div className="socials" aria-label="Liens professionnels">
               {profile.social.github && (
-                <a href={profile.social.github} target="_blank" rel="noreferrer" aria-label="GitHub">GH</a>
+                <a href={profile.social.github} target="_blank" rel="noreferrer" aria-label="GitHub"><span className="social-icon-text" aria-hidden="true">GH</span></a>
               )}
               {profile.social.linkedin && (
-                <a href={profile.social.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn">in</a>
+                <a href={profile.social.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn"><span className="social-icon-text" aria-hidden="true">in</span></a>
               )}
               <a href={`mailto:${profile.email}`} aria-label="Envoyer un e-mail"><Mail size={20} /></a>
+            </div>
+            <div className="hero-stats" aria-label="Repères académiques">
+              <div><strong>{String(projects.length).padStart(2, '0')}</strong><span>Projets académiques</span></div>
+              <div><strong>{education[0]?.period ?? profile.availability}</strong><span>Niveau d’études</span></div>
+              <div><strong>{education[0]?.title ?? profile.title}</strong><span>Filière</span></div>
             </div>
           </div>
           <div className="hero-portrait reveal">
@@ -528,7 +530,7 @@ function App() {
 
       <footer className="footer">
         <div className="footer-inner">
-          <button type="button" className="brand footer-brand" onClick={() => scrollTo('accueil')}><span>{profile.monogram}</span></button>
+          <button type="button" className="brand footer-brand" onClick={() => scrollTo('accueil')}><span className="brand-mark">{profile.monogram}</span></button>
           <p>© {currentYear} {profile.firstName} {profile.lastName}. Tous droits réservés.</p>
           <a href={`mailto:${profile.email}`}>{profile.email}</a>
         </div>
