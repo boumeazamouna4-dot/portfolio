@@ -1,6 +1,6 @@
-# Portfolio professionnel
+# portfolio
 
-Portfolio premium réalisé avec React, TypeScript et Vite.
+Portfolio professionnel réalisé avec React, TypeScript et Vite.
 
 ## Personnalisation
 
